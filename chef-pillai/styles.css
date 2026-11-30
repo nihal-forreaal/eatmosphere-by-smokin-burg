@@ -449,6 +449,7 @@ button {
   width: 100%;
   height: clamp(230px, 35vw, 430px);
   object-fit: cover;
+  transition: transform 0.45s ease;
 }
 .page-gallery-grid figcaption {
   padding: 12px 16px;
@@ -639,6 +640,11 @@ button {
   color: #62665e;
   font-size: 12px;
   font-weight: 600;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
 }
 .menu-tab:hover {
   border-color: #d7c7a6;
@@ -1205,6 +1211,26 @@ button {
     transform: translateY(-5px) rotate(-6deg);
   }
 }
+@keyframes rcp-photo-breathe {
+  from {
+    transform: scale(1.015);
+    object-position: 50% 48%;
+  }
+  to {
+    transform: scale(1.07);
+    object-position: 52% 55%;
+  }
+}
+@keyframes rcp-menu-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy > * {
     animation: rcp-hero-enter 0.7s cubic-bezier(0.2, 0.65, 0.3, 1) both;
@@ -1223,6 +1249,9 @@ button {
   }
   .hero-art {
     animation: rcp-art-enter 0.9s cubic-bezier(0.2, 0.65, 0.3, 1) 100ms both;
+  }
+  .hero-art > img {
+    animation: rcp-photo-breathe 16s ease-in-out 1s infinite alternate;
   }
   .hero-seal {
     animation: rcp-seal-drift 5s ease-in-out 1s infinite;
@@ -1254,13 +1283,25 @@ button {
     box-shadow: var(--shadow);
   }
   .menu-item {
+    animation: rcp-menu-card-enter 0.42s cubic-bezier(0.2, 0.65, 0.3, 1) backwards;
     transition:
       transform 0.2s ease,
       border-color 0.2s ease;
   }
+  .menu-item:nth-child(2) { animation-delay: 35ms; }
+  .menu-item:nth-child(3) { animation-delay: 70ms; }
+  .menu-item:nth-child(4) { animation-delay: 105ms; }
+  .menu-item:nth-child(5) { animation-delay: 140ms; }
+  .menu-item:nth-child(6) { animation-delay: 175ms; }
   .menu-item:hover {
     transform: translateX(4px);
     border-color: rgba(198, 142, 67, 0.65);
+  }
+  .menu-tab:hover {
+    transform: translateY(-2px);
+  }
+  .page-gallery-grid figure:hover img {
+    transform: scale(1.06);
   }
 }
 @media (prefers-reduced-motion: reduce) {

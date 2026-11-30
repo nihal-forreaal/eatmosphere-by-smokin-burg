@@ -350,7 +350,7 @@ function setupScrollReveals() {
   }
 
   const targets = document.querySelectorAll(
-    ".facts-grid > div, .story-grid > *, .section-heading, .dish-card, .menu-intro, .menu-toolbar, .menu-grid, .visit-grid > *, .footer-main",
+    ".facts-grid > div, .story-grid > *, .section-heading, .dish-card, .menu-intro, .menu-toolbar, .menu-grid, .page-gallery-grid figure, .visit-grid > *, .footer-main",
   );
   if (!targets.length) return;
 
