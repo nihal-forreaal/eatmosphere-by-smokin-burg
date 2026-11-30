@@ -1,8 +1,19 @@
-# Kozhikode restaurant websites
+# EATMOSPHERE by Smokin Burg
 
-This repository contains two independent restaurant websites:
+Responsive restaurant website for the South Beach Road restaurant in Kozhikode.
 
-- **EATMOSPHERE by Smokin Burg** — served from the repository root. Run `node server.js` and open <http://localhost:4200/>.
-- **Restaurant Chef Pillai Calicut** — located in [`chef-pillai/`](chef-pillai/). Its standalone files can be served with any static HTTP server from that folder.
+## Run locally
 
-Each site has its own pages, styles, scripts, and image assets.
+```sh
+node server.js
+```
+
+Open <http://localhost:4200/>.
+
+## Pages
+
+The site includes home, about, menu, gallery, contact, privacy, and terms pages. Reservations are handled by phone; this website does not confirm bookings.
+
+Call **+91 87147 41777** for enquiries. Orders use the live Swiggy menu. Hours can vary, so call ahead.
+
+Menu entries and prices are a selected preview and may change. Restaurant photo sources and illustrative stock photo credits are listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md).
