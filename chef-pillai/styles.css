@@ -1016,9 +1016,9 @@ button {
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 42px;
+    gap: 30px;
     min-height: auto;
-    padding-block: 57px 68px;
+    padding-block: 44px 50px;
   }
   .hero h1 {
     font-size: clamp(48px, 13vw, 66px);
@@ -1038,7 +1038,7 @@ button {
     margin-inline: auto;
   }
   .hero-art > img {
-    height: min(100vw, 390px);
+    height: min(84vw, 340px);
   }
   .hero-art figcaption {
     right: -12px;
@@ -1064,7 +1064,7 @@ button {
     border-bottom: 0;
   }
   .section {
-    padding-block: 72px;
+    padding-block: 58px;
   }
   .story-grid,
   .visit-grid,
@@ -1275,5 +1275,17 @@ button {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 43px;
+  }
+  .brand img {
+    width: 156px;
+  }
+  .shell {
+    width: calc(100% - 32px);
   }
 }

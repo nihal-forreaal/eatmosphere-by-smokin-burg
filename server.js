@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
     res.end("403 Forbidden");
     return;
   }
-  if (requestedPath.endsWith("/")) {
+  if (requestedPath !== "/" && requestedPath.endsWith("/")) {
     relativePath = path.join(relativePath, "index.html");
   }
   const resolvedFilePath = path.resolve(rootPath, relativePath);

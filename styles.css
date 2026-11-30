@@ -1034,9 +1034,9 @@ button {
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 30px;
     min-height: auto;
-    padding-block: 58px 67px;
+    padding-block: 44px 50px;
   }
   .hero h1 {
     font-size: clamp(46px, 12.7vw, 64px);
@@ -1049,7 +1049,7 @@ button {
     margin-inline: auto;
   }
   .hero-art > img {
-    height: min(100vw, 380px);
+    height: min(84vw, 340px);
   }
   .hero-art figcaption {
     right: -10px;
@@ -1081,7 +1081,7 @@ button {
     font-size: 10px;
   }
   .section {
-    padding-block: 70px;
+    padding-block: 58px;
   }
   .story-grid,
   .reservation-grid,
@@ -1199,6 +1199,15 @@ button {
   }
   .gallery-grid figure:first-child {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 43px;
+  }
+  .shell {
+    width: calc(100% - 32px);
   }
 }
 
