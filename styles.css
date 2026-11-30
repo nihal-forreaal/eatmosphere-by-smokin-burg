@@ -1429,3 +1429,27 @@ button {
     font-size: 10px;
   }
 }
+
+.mobile-quick-actions { display: none; }
+@keyframes eat-quick-actions-rise {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 700px) {
+  body.mobile-action-page { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .mobile-quick-actions {
+    position: fixed; z-index: 100; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); left: 12px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: min(520px, calc(100% - 24px)); margin-inline: auto; padding: 6px;
+    border: 1px solid rgba(132, 45, 56, .14); border-radius: 13px; background: rgba(255, 250, 241, .96);
+    box-shadow: 0 12px 36px rgba(35, 24, 22, .22); backdrop-filter: blur(14px);
+  }
+  .mobile-quick-actions a {
+    display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border-radius: 9px;
+    color: var(--wine); font-size: 12px; font-weight: 700;
+  }
+  .mobile-quick-actions a:last-child { background: var(--wine); color: #fffaf1; }
+  .mobile-quick-actions a:active { scale: .98; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .mobile-quick-actions { animation: eat-quick-actions-rise .45s cubic-bezier(.2, .65, .3, 1) .5s both; }
+}
