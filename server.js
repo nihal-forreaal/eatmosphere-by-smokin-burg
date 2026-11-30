@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
     return;
   }
   const rootPath = path.resolve(__dirname);
-  const relativePath =
+  let relativePath =
     requestedPath === "/" ? "index.html" : requestedPath.replace(/^[/\\]+/, "");
   const filePath = path.resolve(rootPath, relativePath);
   if (filePath !== rootPath && !filePath.startsWith(rootPath + path.sep)) {
@@ -39,10 +39,14 @@ const server = http.createServer((req, res) => {
     res.end("403 Forbidden");
     return;
   }
-  const ext = path.extname(filePath).toLowerCase();
+  if (requestedPath.endsWith("/")) {
+    relativePath = path.join(relativePath, "index.html");
+  }
+  const resolvedFilePath = path.resolve(rootPath, relativePath);
+  const ext = path.extname(resolvedFilePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
-  fs.readFile(filePath, (err, content) => {
+  fs.readFile(resolvedFilePath, (err, content) => {
     if (err) {
       if (err.code === "ENOENT") {
         res.writeHead(404, { "Content-Type": "text/plain" });
