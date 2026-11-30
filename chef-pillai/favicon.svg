@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F3A2E" />
+      <stop offset="100%" stop-color="#081E18" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Circular Base Badge -->
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity="0.8" />
+
+  <!-- Chef Hat / Monogram Emblem -->
+  <g transform="translate(12, 10)" filter="url(#shadow)">
+    <!-- Stylized Chef Toque & Crown -->
+    <path d="M 20 5 C 16 5, 14 8, 14 11 C 11 11, 8 14, 8 18 C 8 22, 11 24, 13 25 L 27 25 C 29 24, 32 22, 32 18 C 32 14, 29 11, 26 11 C 26 8, 24 5, 20 5 Z" fill="url(#goldGrad)" opacity="0.95"/>
+    <!-- Hat band with fish curve -->
+    <rect x="12" y="26" width="16" height="3" rx="1.5" fill="url(#goldGrad)"/>
+    <!-- RCP Letters -->
+    <text x="20" y="38" font-family="'Cormorant Garamond', 'Georgia', serif" font-size="12" font-weight="800" fill="url(#goldGrad)" text-anchor="middle" letter-spacing="1">RCP</text>
+  </g>
+</svg>
