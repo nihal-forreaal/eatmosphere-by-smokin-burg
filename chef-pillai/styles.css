@@ -1137,6 +1137,45 @@ button {
     left: 0;
   }
 }
+
+@media (max-width: 700px) {
+  .shell,
+  .hero-grid > *,
+  .footer-main > *,
+  .visit-grid > *,
+  .story-grid > * {
+    min-width: 0;
+  }
+  .menu-toggle,
+  .menu-tab {
+    min-height: 44px;
+  }
+  .primary-nav > a:not(.nav-cta) {
+    min-height: 44px;
+  }
+  .nav-cta {
+    min-height: 48px;
+  }
+  .search-field input,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .footer-main nav a,
+  .footer-contact a,
+  .footer-legal a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .footer-contact,
+  .footer-main nav {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 @keyframes rcp-hero-enter {
   from {
     opacity: 0;
